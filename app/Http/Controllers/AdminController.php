@@ -1,10 +1,7 @@
 <?php
-
 namespace App\Http\Controllers;
-
 use App\Models\Report;
 use Illuminate\Http\Request;
-
 class AdminController extends Controller
 {
     public function index()
@@ -13,7 +10,6 @@ class AdminController extends Controller
         $reports = Report::with(['user', 'category'])->latest()->get();
         return view('admin.reports.index', compact('reports'));
     }
-
     public function updateStatus(Request $request, Report $report)
     {
         abort_if(auth()->user()->role !== 'admin', 403);
@@ -21,11 +17,9 @@ class AdminController extends Controller
             'status' => 'required|in:menunggu,diproses,selesai',
             'admin_note' => 'nullable|string',
         ]);
-
         $report->update($data);
         return back()->with('success', 'Status laporan berhasil diperbarui.');
     }
-
     public function destroy(Report $report)
     {
         abort_if(auth()->user()->role !== 'admin', 403);
