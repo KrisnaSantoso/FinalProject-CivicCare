@@ -34,4 +34,4 @@ class AdminController extends Controller
     }
 }
 
-// admin panel
+// admin status
