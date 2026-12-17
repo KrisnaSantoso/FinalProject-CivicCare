@@ -28,6 +28,8 @@ class ReportController extends Controller
             'title' => 'required|string|max:150',
             'description' => 'required|string',
             'location' => 'required|string|max:255',
+            'latitude' => 'nullable|numeric',
+            'longitude' => 'nullable|numeric',
             'photo' => 'required|image|mimes:jpg,jpeg,png|max:2048',
         ]);
 
@@ -39,6 +41,8 @@ class ReportController extends Controller
             'title' => $data['title'],
             'description' => $data['description'],
             'location' => $data['location'],
+            'latitude' => $data['latitude'] ?? null,
+            'longitude' => $data['longitude'] ?? null,
             'photo_path' => $path,
             'status' => 'menunggu',
         ]);

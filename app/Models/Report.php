@@ -12,6 +12,8 @@ class Report extends Model
         'title',
         'description',
         'location',
+        'latitude',
+        'longitude',
         'photo_path',
         'status',
         'admin_note',
