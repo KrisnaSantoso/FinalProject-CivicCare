@@ -2,32 +2,45 @@
 
 namespace Database\Seeders;
 
-use App\Models\User;
-use App\Models\Category;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
+use App\Models\User;
+use App\Models\Category;
 
 class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        User::create([
-            'name' => 'Admin CivicCare',
-            'email' => 'admin@civiccare.test',
-            'password' => Hash::make('password123'),
-            'role' => 'admin',
-        ]);
+        // Akun Demo (Admin & Warga)
+        User::firstOrCreate(
+            ['email' => 'admin@civiccare.test'],
+            [
+                'name' => 'Admin CivicCare',
+                'password' => Hash::make('password123'),
+                'role' => 'admin',
+            ]
+        );
 
-        User::create([
-            'name' => 'Warga Demo',
-            'email' => 'warga@civiccare.test',
-            'password' => Hash::make('password123'),
-            'role' => 'masyarakat',
-        ]);
+        User::firstOrCreate(
+            ['email' => 'warga@civiccare.test'],
+            [
+                'name' => 'Warga Demo',
+                'password' => Hash::make('password123'),
+                'role' => 'warga',
+            ]
+        );
 
-        $categories = ['Jalan Berlubang', 'Lampu Jalan Mati', 'Trotoar Rusak', 'Saluran Air Tersumbat'];
+        // Kategori Laporan (4 kategori lama + Lainnya)
+        $categories = [
+            'Jalan Berlubang',
+            'Lampu Jalan Mati',
+            'Trotoar Rusak',
+            'Saluran Air Tersumbat',
+            'Lainnya',
+        ];
+
         foreach ($categories as $cat) {
-            Category::create(['name' => $cat]);
+            Category::firstOrCreate(['name' => $cat]);
         }
     }
 }
