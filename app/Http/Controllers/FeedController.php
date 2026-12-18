@@ -35,7 +35,22 @@ class FeedController extends Controller
         $totalLaporan = Report::count();
         $totalSelesai = Report::where('status', 'selesai')->count();
 
-        return view('feed.index', compact('reports', 'categories', 'totalLaporan', 'totalSelesai'));
+        // Data semua laporan yang memiliki koordinat GPS untuk Peta Sebaran
+        $mapReports = Report::whereNotNull('latitude')
+            ->whereNotNull('longitude')
+            ->get(['id', 'title', 'location', 'status', 'latitude', 'longitude']);
+
+        // Data 3 laporan terbaru untuk Aktivitas Terbaru
+        $recentReports = Report::with('user')->latest()->take(3)->get();
+
+        return view('feed.index', compact(
+            'reports',
+            'categories',
+            'totalLaporan',
+            'totalSelesai',
+            'mapReports',
+            'recentReports'
+        ));
     }
 
     public function show(Report $report)

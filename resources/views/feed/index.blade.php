@@ -1,45 +1,99 @@
 @extends('layouts.app')
 
+@push('styles')
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+@endpush
+
 @section('content')
 <div class="row g-4">
-    <!-- Sidebar Kiri -->
+    <!-- KOLOM KIRI -->
     <div class="col-lg-3 d-none d-lg-block">
-        <div class="card p-3 sticky-top" style="top: 20px;">
-            <h5 class="fw-bold mb-1">
-                <i class="bi bi-megaphone-fill text-primary me-1"></i> CivicCare Feed
-            </h5>
-            <p class="text-muted small mb-3">Mode publik aktif. Tamu dapat memantau laporan kerusakan secara transparan.</p>
+        <div class="sticky-top" style="top: 20px;">
+            <!-- Kartu CivicCare Feed -->
+            <div class="card p-3 mb-3">
+                <h5 class="fw-bold mb-1">
+                    <i class="bi bi-megaphone-fill text-primary me-1"></i> CivicCare Feed
+                </h5>
+                <p class="text-muted small mb-3">Mode publik aktif. Tamu dapat memantau laporan kerusakan secara transparan.</p>
 
-            <div class="d-flex justify-content-between bg-light rounded-3 p-2 mb-3 text-center">
-                <div class="flex-fill">
-                    <div class="fw-bold fs-5">{{ $totalLaporan }}</div>
-                    <div class="text-muted" style="font-size: 0.75rem;">Laporan</div>
+                <div class="d-flex justify-content-between bg-light rounded-3 p-2 mb-3 text-center">
+                    <div class="flex-fill">
+                        <div class="fw-bold fs-5">{{ $totalLaporan }}</div>
+                        <div class="text-muted" style="font-size: 0.75rem;">Laporan</div>
+                    </div>
+                    <div class="border-start"></div>
+                    <div class="flex-fill">
+                        <div class="fw-bold fs-5 text-success">{{ $totalSelesai }}</div>
+                        <div class="text-muted" style="font-size: 0.75rem;">Selesai</div>
+                    </div>
                 </div>
-                <div class="border-start"></div>
-                <div class="flex-fill">
-                    <div class="fw-bold fs-5 text-success">{{ $totalSelesai }}</div>
-                    <div class="text-muted" style="font-size: 0.75rem;">Selesai</div>
+
+                <div class="d-grid gap-2">
+                    @auth
+                        <a href="{{ route('reports.create') }}" class="btn btn-primary">
+                            <i class="bi bi-plus-circle me-1"></i> Buat Laporan Baru
+                        </a>
+                    @else
+                        <a href="{{ route('login') }}" class="btn btn-primary">
+                            <i class="bi bi-box-arrow-in-right me-1"></i> Masuk untuk Melapor
+                        </a>
+                        <a href="{{ route('register') }}" class="btn btn-outline-primary">
+                            Daftar Akun Warga
+                        </a>
+                    @endauth
                 </div>
             </div>
 
-            <div class="d-grid gap-2">
-                @auth
-                    <a href="{{ route('reports.create') }}" class="btn btn-primary">
-                        <i class="bi bi-plus-circle me-1"></i> Buat Laporan Baru
-                    </a>
-                @else
-                    <a href="{{ route('login') }}" class="btn btn-primary">
-                        <i class="bi bi-box-arrow-in-right me-1"></i> Masuk untuk Melapor
-                    </a>
-                    <a href="{{ route('register') }}" class="btn btn-outline-primary">
-                        Daftar Akun Warga
-                    </a>
-                @endauth
+            <!-- 1. Cara Melapor (3 Langkah) -->
+            <div class="card p-3 mb-3">
+                <h6 class="fw-bold mb-3">
+                    <i class="bi bi-signpost-split-fill text-primary me-1"></i> Cara Melapor (3 Langkah)
+                </h6>
+                <div class="d-flex flex-column gap-3 small">
+                    <div class="d-flex gap-2">
+                        <span class="badge bg-primary rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="width: 24px; height: 24px;">1</span>
+                        <div>
+                            <div class="fw-semibold">Foto & Tandai GPS</div>
+                            <div class="text-muted">Ambil foto fasilitas rusak dan tandai titik lokasi di peta.</div>
+                        </div>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <span class="badge bg-primary rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="width: 24px; height: 24px;">2</span>
+                        <div>
+                            <div class="fw-semibold">Kirim Laporan</div>
+                            <div class="text-muted">Tulis deskripsi lengkap & pilih kategori kerusakan.</div>
+                        </div>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <span class="badge bg-primary rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="width: 24px; height: 24px;">3</span>
+                        <div>
+                            <div class="fw-semibold">Pantau Penanganan</div>
+                            <div class="text-muted">Pantau proses tindak lanjut hingga selesai diperbaiki.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. Layanan Darurat Kota -->
+            <div class="card p-3">
+                <h6 class="fw-bold mb-2">
+                    <i class="bi bi-telephone-fill text-danger me-1"></i> Layanan Darurat Kota
+                </h6>
+                <div class="small d-flex flex-column gap-2">
+                    <div class="d-flex justify-content-between align-items-center bg-light rounded-2 px-2 py-1">
+                        <span class="text-muted">Darurat / Damkar / Polisi</span>
+                        <strong class="text-danger">112</strong>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center bg-light rounded-2 px-2 py-1">
+                        <span class="text-muted">Pengaduan Surabaya</span>
+                        <strong>(031) 5345689</strong>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
 
-    <!-- Timeline Tengah -->
+    <!-- KOLOM TENGAH (TIMELINE) -->
     <div class="col-lg-6">
         @guest
             <div class="alert alert-primary border-0 shadow-sm rounded-3 d-flex justify-content-between align-items-center mb-3">
@@ -136,21 +190,123 @@
         </div>
     </div>
 
-    <!-- Sidebar Kanan -->
+    <!-- KOLOM KANAN -->
     <div class="col-lg-3 d-none d-lg-block">
-        <div class="card p-3 sticky-top" style="top: 20px;">
-            <h6 class="fw-bold mb-3"><i class="bi bi-tags-fill text-warning me-1"></i> Kategori Laporan</h6>
-            <div class="d-flex flex-wrap gap-2">
-                <a href="{{ route('feed.index') }}" class="btn btn-sm {{ !request('category') ? 'btn-dark' : 'btn-outline-secondary' }}">
-                    Semua
-                </a>
-                @foreach($categories as $cat)
-                    <a href="{{ route('feed.index', ['category' => $cat->id]) }}" class="btn btn-sm {{ request('category') == $cat->id ? 'btn-primary' : 'btn-outline-secondary' }}">
-                        {{ $cat->name }}
+        <div class="sticky-top" style="top: 20px;">
+            <!-- Kategori Laporan -->
+            <div class="card p-3 mb-3">
+                <h6 class="fw-bold mb-3"><i class="bi bi-tags-fill text-warning me-1"></i> Kategori Laporan</h6>
+                <div class="d-flex flex-wrap gap-2">
+                    <a href="{{ route('feed.index') }}" class="btn btn-sm {{ !request('category') ? 'btn-dark' : 'btn-outline-secondary' }}">
+                        Semua
                     </a>
-                @endforeach
+                    @foreach($categories as $cat)
+                        <a href="{{ route('feed.index', ['category' => $cat->id]) }}" class="btn btn-sm {{ request('category') == $cat->id ? 'btn-primary' : 'btn-outline-secondary' }}">
+                            {{ $cat->name }}
+                        </a>
+                    @endforeach
+                </div>
+            </div>
+
+            <!-- 3. Peta Sebaran Laporan + Filter Wilayah -->
+            <div class="card p-3 mb-3">
+                <h6 class="fw-bold mb-2">
+                    <i class="bi bi-geo-alt-fill text-danger me-1"></i> Peta Sebaran Laporan
+                </h6>
+
+                <select id="regionFilter" class="form-select form-select-sm mb-2">
+                    <option value="all">Semua Wilayah</option>
+                    <option value="surabaya">Surabaya</option>
+                    <option value="sidoarjo">Sidoarjo</option>
+                    <option value="gresik">Gresik</option>
+                    <option value="madura">Madura</option>
+                    <option value="malang">Malang</option>
+                </select>
+
+                <div id="miniFeedMap" style="height: 200px;" class="rounded-3 border"></div>
+                <div id="mapCountText" class="text-muted mt-2" style="font-size: 0.75rem;">
+                    Menampilkan {{ $mapReports->count() }} titik laporan dengan GPS.
+                </div>
+            </div>
+
+            <!-- 4. Aktivitas Terbaru -->
+            <div class="card p-3">
+                <h6 class="fw-bold mb-3">
+                    <i class="bi bi-clock-history text-primary me-1"></i> Aktivitas Terbaru
+                </h6>
+                <div class="d-flex flex-column gap-2 small">
+                    @forelse($recentReports as $recent)
+                        <a href="{{ route('feed.show', $recent) }}" class="text-decoration-none text-dark border-bottom pb-2">
+                            <div class="fw-semibold text-truncate">{{ $recent->title }}</div>
+                            <div class="text-muted" style="font-size: 0.75rem;">
+                                {{ ucfirst($recent->status) }} · {{ $recent->created_at->diffForHumans() }}
+                            </div>
+                        </a>
+                    @empty
+                        <span class="text-muted">Belum ada aktivitas.</span>
+                    @endforelse
+                </div>
             </div>
         </div>
     </div>
 </div>
 @endsection
+
+@push('scripts')
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+    const mapReports = @json($mapReports);
+
+    // Koordinat pusat masing-masing wilayah
+    const regions = {
+        all:      { lat: -7.3113, lng: 112.7289, zoom: 11 },
+        surabaya: { lat: -7.2575, lng: 112.7521, zoom: 12 },
+        sidoarjo: { lat: -7.4478, lng: 112.7183, zoom: 12 },
+        gresik:   { lat: -7.1566, lng: 112.6555, zoom: 12 },
+        madura:   { lat: -7.0833, lng: 113.2500, zoom: 10 },
+        malang:   { lat: -7.9666, lng: 112.6326, zoom: 12 },
+    };
+
+    const miniMap = L.map('miniFeedMap').setView([regions.all.lat, regions.all.lng], regions.all.zoom);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '© OpenStreetMap'
+    }).addTo(miniMap);
+
+    let markersLayer = L.layerGroup().addTo(miniMap);
+
+    function renderMarkers(selectedRegion) {
+        markersLayer.clearLayers();
+        const bounds = [];
+
+        const filtered = mapReports.filter(item => {
+            if (selectedRegion === 'all') return true;
+            const loc = (item.location || '').toLowerCase();
+            const title = (item.title || '').toLowerCase();
+            return loc.includes(selectedRegion) || title.includes(selectedRegion);
+        });
+
+        filtered.forEach(item => {
+            const marker = L.marker([item.latitude, item.longitude]).addTo(markersLayer);
+            marker.bindPopup(`<strong>${item.title}</strong><br><small>${item.location} (${item.status})</small><br><a href="/publik/laporan/${item.id}">Lihat Detail</a>`);
+            bounds.push([item.latitude, item.longitude]);
+        });
+
+        const labelWilayah = selectedRegion === 'all' ? 'semua wilayah' : selectedRegion.charAt(0).toUpperCase() + selectedRegion.slice(1);
+        document.getElementById('mapCountText').textContent = `Menampilkan ${filtered.length} titik laporan di ${labelWilayah}.`;
+
+        if (bounds.length > 1) {
+            miniMap.fitBounds(bounds, { padding: [20, 20] });
+        } else if (bounds.length === 1) {
+            miniMap.setView(bounds[0], 14);
+        } else if (regions[selectedRegion]) {
+            miniMap.setView([regions[selectedRegion].lat, regions[selectedRegion].lng], regions[selectedRegion].zoom);
+        }
+    }
+
+    renderMarkers('all');
+
+    document.getElementById('regionFilter').addEventListener('change', function () {
+        renderMarkers(this.value);
+    });
+</script>
+@endpush
